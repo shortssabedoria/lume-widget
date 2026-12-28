@@ -11,6 +11,10 @@ static class Program
     [STAThread]
     static void Main(string[] args)
     {
+        var updated = args is ["--atualizado"]; // aberto pelo instalador, depois de uma atualização
+#if TESTE
+        if (Environment.GetEnvironmentVariable("LUME_TESTE_CONFIG") is { } forced) args = ["--config", forced];
+#endif
         // --config <arquivo>: usa outra configuração (serve para testes)
         var id = "LumeWidget";
         if (args is ["--config", var file]) { Config.FilePath = Path.GetFullPath(file); id += ".teste"; }
@@ -73,6 +77,22 @@ static class Program
         tray.ContextMenuStrip.Items.Add("Sair", null, (_, _) => { exiting = true; app.Shutdown(); });
         tray.DoubleClick += (_, _) => Configure(null);
 
+        // Atualizações: cápsula na barra, aviso no menu e uma notificação por versão
+        Release? shown = null;
+        Updates.Changed += () =>
+        {
+            settings?.ShowUpdate();
+            if (Updates.Found == shown) return;
+            shown = Updates.Found;
+            bar.Rebuild();
+            if (shown == null || cfg.Announced == shown.Version.ToString()) return;
+            cfg.Announced = shown.Version.ToString();
+            SaveSoon();
+            tray.ShowBalloonTip(8000, $"Lume Widget {shown.Version} disponível", "Clique para ver e atualizar.", F.ToolTipIcon.None);
+        };
+        Updates.Leaving += going => { if (going && save.IsEnabled) Save(); tray.Visible = !going; }; // o instalador fecha à força: sem isto o ícone ficaria perdido
+        tray.BalloonTipClicked += (_, _) => Configure(null);
+
         var wait = ThreadPool.RegisterWaitForSingleObject(signal, (_, _) => app.Dispatcher.BeginInvoke(() => Configure(null)), null, -1, false);
         EventHandler display = (_, _) => app.Dispatcher.BeginInvoke(() => bar.Place());
         SystemEvents.DisplaySettingsChanged += display;
@@ -82,6 +102,8 @@ static class Program
         taskbar.Enabled = cfg.Taskbar; // só depois de ligar o evento, para não perder a primeira medida
         OpenBar();
         sensors.Start();
+        if (updated) tray.ShowBalloonTip(5000, "Lume Widget atualizado", $"Agora você tem a versão {Updates.Current}.", F.ToolTipIcon.None);
+        Updates.Watch(() => cfg.Updates);
         app.Run();
 
         SystemEvents.DisplaySettingsChanged -= display;

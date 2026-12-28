@@ -26,6 +26,10 @@ public class Config
     public bool Topmost { get; set; }
     /// <summary>Ficar no espaço livre à esquerda da barra de tarefas.</summary>
     public bool Taskbar { get; set; }
+    /// <summary>Procurar versão nova no GitHub.</summary>
+    public bool Updates { get; set; } = true;
+    /// <summary>Última versão já anunciada em uma notificação, para avisar uma vez só.</summary>
+    public string? Announced { get; set; }
     public List<WidgetConfig> Widgets { get; set; } = new();
     /// <summary>Até que versão da lista padrão de widgets esta configuração já foi atualizada.</summary>
     public int Version { get; set; }
@@ -81,7 +85,7 @@ public class Config
     public void CopyFrom(Config other)
     {
         var c = other.Clone();
-        (Theme, Opacity, Scale, Topmost, Taskbar, Widgets, Version) = (c.Theme, c.Opacity, c.Scale, c.Topmost, c.Taskbar, c.Widgets, c.Version);
+        (Theme, Opacity, Scale, Topmost, Taskbar, Updates, Widgets, Version) = (c.Theme, c.Opacity, c.Scale, c.Topmost, c.Taskbar, c.Updates, c.Widgets, c.Version);
     }
 
     /// <summary>Nova ordem dos visíveis; os desligados ficam onde estão.</summary>

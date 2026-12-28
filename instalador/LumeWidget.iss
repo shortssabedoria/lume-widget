@@ -64,11 +64,18 @@ Root: HKCU; Subkey: "{#ChaveRun}"; ValueType: none; ValueName: "{#Inicio}"; Flag
 
 [Run]
 Filename: "{app}\{#Exe}"; Description: "Abrir o {#Nome}"; Flags: nowait postinstall skipifsilent
+; Atualização pedida dentro do programa: instala sem perguntas e abre de novo
+Filename: "{app}\{#Exe}"; Parameters: "--atualizado"; Flags: nowait; Check: Reabrir
 
 [Code]
 function InicioAtivo: Boolean;
 begin
   Result := RegValueExists(HKCU, '{#ChaveRun}', '{#Inicio}');
+end;
+
+function Reabrir: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:REABRIR|0}') = '1');
 end;
 
 procedure FecharPrograma;

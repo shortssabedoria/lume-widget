@@ -38,6 +38,7 @@ public sealed class SettingsWindow : Window
     readonly StackPanel body = new() { Margin = new Thickness(32, 4, 32, 16) };
     readonly ScrollViewer scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false };
     readonly Button undo;
+    readonly StackPanel news = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
     readonly List<Widget> living = new();
 
     /// <param name="show">Remonta a barra com a configuração atual.</param>
@@ -69,8 +70,14 @@ public sealed class SettingsWindow : Window
         head.Children.Add(undo);
 
         var foot = new DockPanel { Margin = new Thickness(32, 8, 32, 14) };
-        foot.Children.Add(Right(Label("Versão " + typeof(SettingsWindow).Assembly.GetName().Version?.ToString(3), 12, Soft)));
-        foot.Children.Add(Label("Tudo o que você muda vale na hora e já fica salvo.", 12, Soft));
+        var version = new StackPanel { Orientation = Orientation.Horizontal };
+        version.Children.Add(Label($"Versão {Updates.Current}", 12, Soft));
+        var look = Capsule(null, "Procurar atualização", () => _ = Updates.Check(true), "\uE72C");
+        (look.Margin, look.Padding) = (new Thickness(10, 0, 0, 0), new Thickness(9));
+        version.Children.Add(look);
+        foot.Children.Add(Right(version));
+        foot.Children.Add(news);
+        ShowUpdate();
 
         scroll.Content = body;
         var column = new DockPanel();
@@ -133,6 +140,48 @@ public sealed class SettingsWindow : Window
     {
         snapshot = s;
         foreach (var w in living) w.Tick(s);
+    }
+
+    /// <summary>Rodapé: o andamento da atualização ou, sem novidade, o lembrete de que tudo já fica salvo.</summary>
+    public void ShowUpdate()
+    {
+        news.Children.Clear();
+        void Say(string text, bool strong = false)
+        {
+            var t = Label(text, strong ? 13 : 12, strong ? Ink : Soft, strong);
+            (t.VerticalAlignment, t.Margin) = (VerticalAlignment.Center, new Thickness(0, 0, 12, 0));
+            news.Children.Add(t);
+        }
+        void Offer(string text, Action click, bool main = false)
+        {
+            var b = Capsule(text, text, click);
+            b.Margin = new Thickness(0, 0, 8, 0);
+            if (main) (b.Background, b.BorderBrush, ((TextBlock)((StackPanel)b.Content).Children[0]).Foreground) = (Ui.Brush("#6FE3A5"), Brushes.Transparent, Night);
+            news.Children.Add(b);
+        }
+        void Page() { if (Updates.Found is { } r) Ui.Open(r.Page); }
+        switch (Updates.State)
+        {
+            case Updates.Step.Checking: Say("Procurando versão nova…"); break;
+            case Updates.Step.Latest: Say("Você já tem a versão mais nova."); break;
+            case Updates.Step.Found:
+                Say($"A versão {Updates.Found!.Version} está disponível", true);
+                Offer("Atualizar agora", () => _ = Updates.Install(), true);
+                Offer("O que mudou", Page);
+                break;
+            case Updates.Step.Downloading: Say($"Baixando a versão {Updates.Found!.Version}… {Updates.Progress}%", true); break;
+            case Updates.Step.Installing: Say("Instalando. O Lume fecha e abre sozinho em seguida.", true); break;
+            case Updates.Step.Failed:
+                Say(Updates.Problem!, true);
+                if (Updates.Found == null) Offer("Tentar de novo", () => _ = Updates.Check(true));
+                else
+                {
+                    Offer("Tentar de novo", () => _ = Updates.Install());
+                    Offer("Baixar pela página", Page);
+                }
+                break;
+            default: Say("Tudo o que você muda vale na hora e já fica salvo."); break;
+        }
     }
 
     public void Go(string id) { page = id; scroll.ScrollToTop(); Draw(); }
@@ -474,6 +523,7 @@ public sealed class SettingsWindow : Window
         lamps.Children.Add(Spaced(Lamp("Abrir junto com o Windows", "Abrir junto com o Windows", Autostart.Enabled, v => Autostart.Enabled = v)));
         if (!cfg.Taskbar) // na barra de tarefas já fica sempre visível
             lamps.Children.Add(Spaced(Lamp("Ficar por cima das janelas (menos em tela cheia)", "Ficar por cima das janelas", cfg.Topmost, v => { cfg.Topmost = v; Changed(false); })));
+        lamps.Children.Add(Spaced(Lamp("Avisar quando sair versão nova", "Avisar quando sair versão nova", cfg.Updates, v => { cfg.Updates = v; Changed(false); })));
         body.Children.Add(lamps);
     }
 

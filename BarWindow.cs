@@ -213,6 +213,14 @@ public sealed class BarWindow : Window
             var open = Ui.FlatButton(plus, "Adicionar ou configurar widgets", () => OpenSettings?.Invoke("paineis"));
             panel.Children.Add(theme.Pill(open, cfg.Opacity, theme.Accent ?? "#4FA3FF"));
         }
+        if (cfg.Updates && Updates.Found is { } release)
+        {
+            var color = theme.Accent ?? "#6FE3A5";
+            var p = new StackPanel { Orientation = Orientation.Horizontal };
+            p.Children.Add(new TextBlock { Text = "\uE896", FontFamily = Ui.Symbols, FontSize = 14, Foreground = Ui.Brush(color), Width = 20, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
+            if (compact == 0) p.Children.Add(new TextBlock { Text = "Atualizar", Foreground = Ui.Brush(theme.Text), FontWeight = FontWeights.SemiBold, Margin = new Thickness(3, 0, 3, 0), VerticalAlignment = VerticalAlignment.Center });
+            panel.Children.Add(theme.Pill(Ui.FlatButton(p, $"Lume Widget {release.Version} disponível", () => OpenSettings?.Invoke(null)), cfg.Opacity, color));
+        }
         if (compact > 0)
             foreach (Pill pill in panel.Children)
                 (pill.Margin, pill.Inset) = (new Thickness(2, 0, 2, 0), 6);

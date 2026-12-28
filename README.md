@@ -20,6 +20,12 @@ Precisa de Windows 10 (versão 1809 ou mais novo) ou Windows 11, de 64 bits. Nã
 
 O instalador ainda não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**.
 
+## Atualizações
+
+O Lume avisa quando sai uma versão nova. Clique em **Atualizar agora** no menu: ele baixa o instalador desta página, confere se o arquivo é idêntico ao publicado, instala e abre de novo, com seus ajustes.
+
+Para isso, ele consulta as versões publicadas aqui no GitHub ao abrir e a cada 12 horas, sem enviar nenhum dado seu. Para desligar, abra o menu, vá em **Lugar** e apague **Avisar quando sair versão nova**.
+
 ## O que ele mostra
 
 - **CPU, memória, disco e rede**
