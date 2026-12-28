@@ -4,7 +4,11 @@
 
 Widgets em cápsulas para o Windows, na barra de tarefas ou no topo da tela.
 
-![O Lume Widget na barra de tarefas](imagens/barra-de-tarefas.png)
+**Ele fica dentro da barra de tarefas do Windows**, ao lado do botão Iniciar, sem ocupar espaço na tela. Passe o mouse em uma cápsula para ver os detalhes.
+
+![O Lume Widget dentro da barra de tarefas do Windows, com os detalhes da placa de vídeo abertos](imagens/barra-de-tarefas.png)
+
+Se preferir, deixe a barra no topo da tela:
 
 ![A barra no topo da tela, com a bandeja de jogos aberta](imagens/bandeja-de-jogos.png)
 
