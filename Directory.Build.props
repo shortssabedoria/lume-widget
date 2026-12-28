@@ -1,0 +1,7 @@
+<Project>
+  <!-- Arquivos temporários de compilação ficam fora do OneDrive -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(USERPROFILE)\.lume-widget\build\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(USERPROFILE)\.lume-widget\build\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

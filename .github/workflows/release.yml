@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  instalador:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Conferir se a tag bate com a versão do projeto
+        shell: pwsh
+        run: |
+          $versao = ([xml](Get-Content LumeWidget.csproj)).SelectSingleNode('//Version').InnerText
+          if ("v$versao" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME, mas o projeto esta na versao $versao" }
+      - name: Inno Setup
+        shell: pwsh
+        run: if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup --version 6.7.1 -y --no-progress }
+      - name: Gerar o instalador
+        shell: pwsh
+        run: |
+          .\instalador\gerar.ps1
+          Move-Item '.\instalador\Instalar Lume Widget.exe' .\Instalar-Lume-Widget.exe
+      - name: Criar a release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notas = "Baixe o **Instalar-Lume-Widget.exe** e execute. Windows 10 (1809 ou mais novo) ou 11, 64 bits.`n`nSe aparecer `"O Windows protegeu o computador`", clique em **Mais informações** e em **Executar assim mesmo**: o instalador ainda não tem assinatura digital."
+          gh release create $env:GITHUB_REF_NAME .\Instalar-Lume-Widget.exe --title "Lume Widget $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes $notas
+          if ($LASTEXITCODE) { throw 'Falha ao criar a release' }

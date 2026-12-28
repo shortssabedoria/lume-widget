@@ -1,0 +1,8 @@
+# Compilação
+bin/
+obj/
+app/
+*.exe
+*.pdb
+.vs/
+*.user
