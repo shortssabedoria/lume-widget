@@ -223,7 +223,7 @@ public static class Games
             {
                 var b = new BitmapImage();
                 b.BeginInit();
-                (b.CacheOption, b.DecodePixelWidth, b.UriSource) = (BitmapCacheOption.OnLoad, 120, new Uri(path));
+                (b.CacheOption, b.DecodePixelWidth, b.UriSource) = (BitmapCacheOption.OnLoad, 180, new Uri(path));
                 b.EndInit();
                 b.Freeze();
                 image = b;
