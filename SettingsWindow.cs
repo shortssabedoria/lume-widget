@@ -583,6 +583,9 @@ public sealed class SettingsWindow : Window
     static Brush Wallpaper()
     {
         var path = Native.WallpaperPath();
+#if TESTE
+        path = Path.Combine(Path.GetDirectoryName(Config.FilePath)!, "fundo.png"); // fotos do projeto sem o papel de parede de ninguém
+#endif
         if (path != wallpaperPath)
         {
             (wallpaperPath, wallpaper) = (path, null);

@@ -4,6 +4,10 @@
 
 Widgets em cápsulas para o Windows, na barra de tarefas ou no topo da tela.
 
+![O Lume Widget na barra de tarefas](imagens/barra-de-tarefas.png)
+
+![A barra no topo da tela, com a bandeja de jogos aberta](imagens/bandeja-de-jogos.png)
+
 ## Baixar
 
 **[Baixar o instalador](https://github.com/shortssabedoria/lume-widget/releases/latest/download/Instalar-Lume-Widget.exe)**
@@ -23,6 +27,10 @@ O instalador ainda não tem assinatura digital, então o Windows pode mostrar "O
 - **Atalhos:** seus programas a um clique
 
 Clique com o botão direito na barra para abrir o menu: lá você acende, apaga e arrasta as cápsulas, troca o tema e escolhe onde a barra fica.
+
+| Suas cápsulas | Temas |
+|---|---|
+| ![Menu com a barra e as opções da cápsula escolhida](imagens/menu-barra.png) | ![Menu com os oito temas](imagens/menu-tema.png) |
 
 ## Compilar
 
