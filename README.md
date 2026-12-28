@@ -36,3 +36,9 @@ dotnet build
 Para criar um widget novo, escreva uma classe derivada de `Widget` e registre-a em `WidgetCatalog`, no arquivo `Widgets.cs`.
 
 Para publicar uma versão, mude `<Version>` em `LumeWidget.csproj` e envie uma tag com o mesmo número (`v1.6.0`). O GitHub gera o instalador e cria a release.
+
+## Licença
+
+Copyright (C) 2026 shortssabedoria
+
+O Lume Widget é software livre, sob a [GNU GPL](LICENSE), versão 3 ou, se você preferir, qualquer versão posterior. Você pode usar, estudar, mudar e distribuir. Quem distribuir uma versão modificada precisa manter esta licença e oferecer o código dela. O programa vem sem nenhuma garantia.
